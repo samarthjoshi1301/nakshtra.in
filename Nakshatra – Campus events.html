@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nakshatra – Campus events</title>
+<meta name="claude:search" content="Nakshatra is a campus event discovery site with two sliders: a spotlight carousel and a filtered events carousel with a grid toggle. Students filter events, register through a form, and organizers view saved registrations in a database viewer. Maroon and saffron poster look with Sanskrit lettering.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mukta:wght@400;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5a0f0b;--red:#a31a1a;--deep:#7c1210;--rose:#b97a7a;--cream:#f6f1e8;--saffron:#e8741e;--ink:#2b1210;--muted:#6b4a46;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#f1e9dc}}
+:root[data-theme="dark"]{--cream:#f1e9dc}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:"Mukta",system-ui,sans-serif;color:var(--cream);background:var(--maroon);min-height:100vh;
+background-image:radial-gradient(circle at 15% 8%,#c9471f 0,transparent 42%),radial-gradient(circle at 92% 95%,#e8861e 0,transparent 38%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23ffb36b' stroke-opacity='.13'%3E%3Ccircle cx='80' cy='80' r='70'/%3E%3Ccircle cx='80' cy='80' r='52'/%3E%3Ccircle cx='80' cy='80' r='34'/%3E%3Ccircle cx='80' cy='80' r='16'/%3E%3Cpath d='M80 10v140M10 80h140M30 30l100 100M130 30L30 130'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 18px 48px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px}
+.home{justify-self:start;display:flex;align-items:center;gap:8px;background:var(--cream);color:var(--saffron);border:0;border-radius:3px;padding:4px 12px 4px 8px;font:500 24px "Cormorant Garamond",serif;cursor:pointer}
+.home svg{width:34px;height:30px}
+.brand{text-align:center}
+h1{margin:0;font:600 clamp(44px,8vw,84px)/1 "Cormorant Garamond",serif;letter-spacing:.01em}
+.tag{margin:4px 0 0;font:500 clamp(11px,1.6vw,15px) "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd9b0}
+.login{justify-self:end;background:#e5dede;color:#c9221c;border:0;border-radius:14px;padding:4px 18px;font:600 15px "Mukta",sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid #ffd9b0;outline-offset:2px}
+.feat{margin-top:22px;display:grid;grid-template-columns:1.2fr 1fr;border-radius:22px;overflow:hidden;background:var(--cream);color:var(--ink);box-shadow:0 0 0 3px var(--saffron)}
+.feat-art{min-height:220px;display:flex;align-items:center;justify-content:center;font:400 clamp(60px,10vw,110px) "Tiro Devanagari Sanskrit",serif;color:rgba(255,255,255,.85);background:linear-gradient(135deg,#7c1210,#e8741e 70%,#f5b83d)}
+.feat-body{padding:22px 24px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.badge{align-self:flex-start;background:var(--red);color:#fff;border-radius:12px;padding:2px 12px;font-size:13px}
+.feat h2{margin:0;font:600 32px/1.1 "Cormorant Garamond",serif;color:var(--deep)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:15px}
+.meta dt{color:var(--muted)}.meta dd{margin:0;font-weight:600}
+.btn{border:0;border-radius:4px;background:var(--red);color:#fff;font:600 17px "Mukta",sans-serif;padding:8px 20px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.btn.ghost.on{background:var(--red);color:#fff}
+.btn.done{background:#2f6b3a}
+.panel{margin-top:20px;background:var(--cream);color:var(--ink);border-radius:38px;padding:20px 28px 24px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.panel h3{margin:0 0 12px;font:600 28px "Cormorant Garamond",serif;color:var(--deep);font-variant:small-caps}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.tab{flex:none;border:0;background:var(--rose);color:#fff;font:600 17px "Mukta",sans-serif;padding:6px 20px;cursor:pointer;border-radius:3px}
+.tab[aria-pressed="true"]{background:var(--red)}
+.tab:hover{background:var(--deep)}
+.row{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:18px}
+.row select,.row input{width:100%;border:0;border-radius:3px;padding:8px 12px;font:600 18px "Mukta",sans-serif;color:#fff;background:var(--red)}
+.row input{background:var(--rose)}.row input::placeholder{color:#fff}
+.row select{appearance:none}
+.sec{margin:26px 4px 12px;font:500 30px "Cormorant Garamond",serif;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.count{font:400 15px "Mukta",sans-serif;color:#ffd9b0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--cream);color:var(--ink);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s;text-align:left;border:0;padding:0;font:inherit}
+.card:hover{transform:translateY(-3px)}
+.art{height:96px;display:flex;align-items:center;justify-content:center;font:400 46px "Tiro Devanagari Sanskrit",serif;color:rgba(255,255,255,.85)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.cb h4{margin:0;font:600 22px/1.1 "Cormorant Garamond",serif;color:var(--deep)}
+.club{font-size:14px;color:var(--red);font-weight:600}
+.dt{font-size:15px;font-weight:600}
+.vn{font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:13px}
+.pill{background:#efe0d0;border-radius:10px;padding:1px 10px}
+.st{font-weight:600;color:#2f6b3a}
+.empty{grid-column:1/-1;text-align:center;background:rgba(246,241,232,.12);border-radius:18px;padding:36px 18px}
+.empty h4{margin:0 0 6px;font:600 30px "Cormorant Garamond",serif}
+.empty p{margin:0 0 14px}
+.ov{position:fixed;inset:0;background:rgba(30,6,4,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov.open{display:flex}
+.modal{background:var(--cream);color:var(--ink);border-radius:20px;max-width:480px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.modal .art{height:110px;font-size:58px}
+.mb{padding:16px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.mb h2{margin:0;font:600 30px/1.1 "Cormorant Garamond",serif;color:var(--deep)}
+.mb p{margin:0;line-height:1.5}
+.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;cursor:pointer;color:var(--deep)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.nums{font-size:14px;color:var(--muted)}
+.ok{background:#e3f1e4;color:#1f4d2a;border-radius:10px;padding:10px 12px;font-weight:600}
+.afrm{display:flex;flex-direction:column;gap:6px}.afrm label{font-weight:600;font-size:14px;color:var(--muted)}.afrm input{border:2px solid #d9c6b8;border-radius:4px;padding:8px 10px;font:400 17px "Mukta",sans-serif;background:#fff;color:var(--ink)}.afrm #nameRow[hidden]{display:none}.aerr{min-height:20px;margin:0;color:#b3261e;font-size:14px;font-weight:600}.afrm .btn{margin-top:4px}
+.afrm select{border:2px solid #d9c6b8;border-radius:4px;padding:8px 10px;font:400 17px "Mukta",sans-serif;background:#fff;color:var(--ink)}
+.hr{justify-self:end;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hero{position:relative;margin-top:22px}
+.trk{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;border-radius:22px}
+.trk::-webkit-scrollbar{display:none}
+.trk>.feat{flex:0 0 100%;scroll-snap-align:start;margin:0;box-shadow:none}
+.nav{position:absolute;top:calc(50% - 18px);width:36px;height:36px;border-radius:50%;border:0;background:rgba(246,241,232,.94);color:var(--deep);font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.nav.p{left:-8px}.nav.n{right:-8px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer;transition:width .2s}
+.dots button[aria-current="true"]{background:var(--saffron);width:26px;border-radius:6px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl button{border:0;border-radius:3px;background:var(--cream);color:var(--deep);font:600 15px "Mukta",sans-serif;padding:4px 12px;cursor:pointer}
+.grid.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:6px}
+.grid.sl .card{flex:0 0 min(270px,78%);scroll-snap-align:start}
+.grid.sl .empty{flex:1 0 100%}
+.src{font-size:12px;border-radius:10px;padding:1px 10px;background:rgba(255,255,255,.15)}.src.live{background:#2f6b3a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wide{max-width:760px}.tw{overflow-x:auto}.tw table{border-collapse:collapse;width:100%;font-size:14px}.tw th,.tw td{text-align:left;padding:6px 8px;border-bottom:1px solid #e6d6c6;vertical-align:top}.tw th{color:var(--muted)}
+.dtools{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.dtools input,.dtools select{border:2px solid #d9c6b8;border-radius:4px;padding:6px 10px;font:400 16px "Mukta",sans-serif;background:#fff;color:var(--ink)}
+.btn.sm{font-size:13px;padding:3px 10px}
+@media (prefers-reduced-motion:reduce){.trk,.grid.sl{scroll-behavior:auto}.dots button{transition:none}}
+@media (max-width:700px){.nav.p{left:4px}.nav.n{right:4px}.dtools,.two{grid-template-columns:1fr}.hr{flex-direction:column;align-items:flex-end;gap:4px}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:10px 18px;border-radius:20px;z-index:9;display:none;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+@media (max-width:700px){header{grid-template-columns:auto 1fr auto}.home{font-size:18px}.home svg{width:26px}.feat{grid-template-columns:1fr}.row{grid-template-columns:1fr}.panel{border-radius:26px;padding:16px}.login{font-size:13px;padding:4px 12px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<button class="home" id="homeBtn" aria-label="Go to top">
+<svg viewBox="108 28 164 156" aria-hidden="true"><circle cx="190" cy="34" r="4" fill="#e8741e"/><polygon points="190,42 118,102 262,102" fill="#f5c28a" stroke="#854f0b" stroke-width="5" stroke-linejoin="round"/><rect x="132" y="102" width="116" height="70" fill="none" stroke="#2c2c2a" stroke-width="6"/><path d="M176 172V142a14 14 0 0 1 28 0V172" fill="none" stroke="#2c2c2a" stroke-width="6"/><line x1="110" y1="172" x2="270" y2="172" stroke="#2c2c2a" stroke-width="6"/></svg>home</button>
+<div class="brand"><h1>Nakshatra</h1><p class="tag">Let your inner world show out…</p></div>
+<div class="hr"><button class="login" id="dbBtn">Registrations DB</button><button class="login" id="loginBtn">login …</button></div>
+</header>
+
+<section class="hero" aria-label="Spotlight events"><div class="trk" id="hero" tabindex="0" aria-label="Spotlight events, use arrow keys to slide"></div><button class="nav p" id="hp" aria-label="Previous event">‹</button><button class="nav n" id="hn" aria-label="Next event">›</button><div class="dots" id="dots"></div></section>
+
+<section class="panel" aria-label="Find events">
+<h3>Your fest your way</h3>
+<div class="tabs" id="tabs" role="group" aria-label="Category"></div>
+<div class="row">
+<select id="type" aria-label="Event type"><option value="">type ›</option><option>Workshop</option><option>Fest</option><option>Recruitment</option></select>
+<select id="when" aria-label="When"><option value="">any day ›</option><option value="today">today</option><option value="week">this week</option></select>
+<input id="q" type="search" placeholder="search…." aria-label="Search events">
+</div>
+</section>
+
+<h2 class="sec">Make it out your creativity <span class="ctl"><span class="count" id="count"></span><span class="src" id="src"></span><span id="gnav"><button id="gp" aria-label="Previous events">‹</button> <button id="gn" aria-label="Next events">›</button></span><button id="vt" aria-label="Switch between slider and grid view">Grid view</button></span></h2>
+<section class="grid sl" id="grid" aria-live="polite"></section>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal" id="modal"></div></div>
+<div class="ov" id="rov" role="dialog" aria-modal="true" aria-label="Choose view"><div class="modal"><button class="x" aria-label="Close">×</button><div class="mb" style="padding-top:34px"><h2>Who’s browsing?</h2><p>Pick a view. No password needed.</p><div class="acts"><button class="btn" data-role="student">Student</button><button class="btn ghost" data-role="organizer">Organizer</button></div></div></div></div>
+<div class="ov" id="dov" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="modal wide"><button class="x" aria-label="Close">×</button><div class="mb" style="padding-top:34px"><h2 id="dT">Registrations</h2><div class="nums" id="dmode"></div><div class="dtools"><input id="dq" type="search" placeholder="Search students, emails…" aria-label="Search registrations"><select id="dev" aria-label="Filter by event"></select></div><div class="tw" id="dt"></div><div class="acts"><button class="btn" id="dcsv">Export CSV</button><button class="btn ghost" id="dclr">Clear local DB</button></div></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* SETUP (all optional):
+DATA_URL: Google Sheet > File > Share > Publish to web > CSV link. Columns: id,title,club,cat,type,date or off,time,venue,desc,interestedBase,registeredBase,featured
+SUPABASE_URL + SUPABASE_ANON_KEY: use Supabase for registrations. Run this SQL first:
+create table registrations(id bigint generated always as identity primary key,event_id int not null,event_title text,name text not null,email text not null,roll text not null,dept text,yr text,notes text,created_at timestamptz default now(),unique(event_id,email));
+alter table registrations enable row level security;
+create policy "public access" on registrations for all using(true) with check(true);
+Leave blank to use IndexedDB in this browser. */
+var CONFIG={DATA_URL:"",SUPABASE_URL:"",SUPABASE_ANON_KEY:""};
+var CATS=["All","Tech","Design","Cultural","Sports"];
+var GL={Tech:"तन्त्र",Design:"रूप",Cultural:"नृत्य",Sports:"क्रीडा"};
+var GR={Tech:["#3b1d6e","#c9471f"],Design:["#7c1210","#e8741e"],Cultural:["#a31a1a","#f5b83d"],Sports:["#8a2b0c","#2a6fb0"]};
+var EV=[
+{id:1,title:"Nakshatra opening night",club:"Cultural Council",cat:"Cultural",type:"Fest",off:2,time:"6:00 PM – 10:00 PM",venue:"Open Air Amphitheatre",desc:"The fest begins with live music, a lamp-lighting ceremony and performances from six clubs. Come early for the best seats and stay for the headline act.",i:214,r:132,feat:1},
+{id:2,title:"Intro to web dev",club:"Code Circle",cat:"Tech",type:"Workshop",off:1,time:"3:00 PM – 5:00 PM",venue:"Lab 204, CS Block",desc:"Build and publish your first web page in two hours. No experience needed. Bring a laptop and we’ll handle the rest.",i:86,r:41},
+{id:3,title:"UI/UX sprint",club:"Pixel Guild",cat:"Design",type:"Workshop",off:3,time:"11:00 AM – 1:00 PM",venue:"Design Studio, Block C",desc:"Design a simple app screen from sketch to prototype in one sitting, with feedback from senior designers.",i:73,r:38,feat:1},
+{id:4,title:"Classical dance showcase",club:"Nritya Club",cat:"Cultural",type:"Fest",off:4,time:"5:30 PM – 7:30 PM",venue:"Main Auditorium",desc:"Bharatanatyam, Kathak and Odissi performances by students, followed by a short talk on the stories behind each piece.",i:120,r:64,feat:1},
+{id:5,title:"Inter-dept cricket cup",club:"Sports Council",cat:"Sports",type:"Fest",off:0,time:"7:00 AM – 12:00 PM",venue:"Main Ground",desc:"Eight departments, one trophy. Come and cheer, or sign up as a substitute player at the gate.",i:98,r:52,feat:1},
+{id:6,title:"Hackathon core team",club:"Code Circle",cat:"Tech",type:"Recruitment",off:5,time:"4:00 PM – 6:00 PM",venue:"Seminar Hall 2",desc:"We’re looking for organisers, mentors and designers for next term’s 24-hour hackathon. Meet the team and apply on the spot.",i:57,r:29},
+{id:7,title:"Poster art jam",club:"Pixel Guild",cat:"Design",type:"Recruitment",off:6,time:"2:00 PM – 4:30 PM",venue:"Art Room, Block A",desc:"Draw a poster live with club members and see if the guild is right for you. Supplies are provided.",i:44,r:30}
+];
+var LOCAL=EV.slice(),REG=[],cat="All",role="",view="sl",lastFocus=null,PEND=null,RM=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+var S={interested:[],registered:[],mine:{}};
+try{var raw=localStorage.getItem("nak_state");if(raw){var p=JSON.parse(raw);if(p&&p.interested)S={interested:p.interested,registered:p.registered||[],mine:p.mine||{}}}}catch(e){}
+function save(){try{localStorage.setItem("nak_state",JSON.stringify(S))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+function dateOf(o){var d=new Date();d.setDate(d.getDate()+o);return d}
+function dlabel(o){if(o===0)return"Today";if(o===1)return"Tomorrow";return dateOf(o).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}
+function has(a,id){return a.indexOf(id)>-1}
+function evOf(id){return EV.filter(function(x){return x.id==id})[0]}
+function iCount(e){return e.i+(has(S.interested,e.id)?1:0)}
+function rCount(e){return e.r+REG.filter(function(x){return x.event_id==e.id}).length}
+function art(e,cls){var g=GR[e.cat];return '<div class="'+cls+'" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')" aria-hidden="true">'+GL[e.cat]+'</div>'}
+
+/* ---- storage: Supabase, else IndexedDB, else localStorage ---- */
+var DB=(function(){
+var sb=CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY,useLS=!window.indexedDB,idb;
+function sbf(path,o){o=o||{};o.headers={apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=representation"};return fetch(CONFIG.SUPABASE_URL+"/rest/v1/"+path,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.status===204?[]:r.json()})}
+function ls(){try{return JSON.parse(localStorage.getItem("nak_regs")||"[]")}catch(e){return[]}}
+function lw(a){try{localStorage.setItem("nak_regs",JSON.stringify(a))}catch(e){}}
+function open(){return idb||(idb=new Promise(function(res,rej){var q=indexedDB.open("nakshatra",1);q.onupgradeneeded=function(){q.result.createObjectStore("registrations",{keyPath:"id",autoIncrement:true})};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}))}
+function tx(mode,fn){return open().then(function(d){return new Promise(function(res,rej){var t=d.transaction("registrations",mode),r=fn(t.objectStore("registrations"));t.oncomplete=function(){res(r&&r.result)};t.onerror=function(){rej(t.error)}})})}
+return{
+mode:sb?"Supabase (shared database)":useLS?"localStorage (this browser)":"IndexedDB (this browser)",
+list:function(){return sb?sbf("registrations?select=*&order=created_at.desc"):useLS?Promise.resolve(ls()):tx("readonly",function(s){return s.getAll()})},
+add:function(o){if(sb)return sbf("registrations",{method:"POST",body:JSON.stringify(o)}).then(function(r){return r[0]});if(useLS){o.id=Date.now();var a=ls();a.push(o);lw(a);return Promise.resolve(o)}return tx("readwrite",function(s){return s.add(o)}).then(function(id){o.id=id;return o})},
+remove:function(id){return sb?sbf("registrations?id=eq."+id,{method:"DELETE"}):useLS?Promise.resolve(lw(ls().filter(function(x){return x.id!=id}))):tx("readwrite",function(s){return s.delete(id)})},
+clear:function(){return sb?Promise.resolve():useLS?Promise.resolve(lw([])):tx("readwrite",function(s){return s.clear()})}
+}})();
+
+/* ---- Google dataset (CSV or JSON) with local fallback ---- */
+function parseCSV(t){var r=[],row=[],f="",q=false,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);f="";r.push(row);row=[]}else f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
+function pick(v,arr,d){v=String(v||"").toLowerCase();for(var k=0;k<arr.length;k++)if(arr[k].toLowerCase()===v)return arr[k];return d}
+function normObj(o,n){var off=(o.off!==undefined&&o.off!=="")?+o.off:o.date?Math.round((new Date(o.date)-new Date(new Date().toDateString()))/864e5):n;return{id:+o.id||n+1,title:o.title||"Untitled event",club:o.club||"Campus club",cat:pick(o.cat||o.category,CATS.slice(1),"Cultural"),type:pick(o.type,["Workshop","Fest","Recruitment"],"Fest"),off:isNaN(off)?n:off,time:o.time||"TBA",venue:o.venue||"Campus",desc:o.desc||o.description||"",i:+(o.interestedbase||o.interestedBase)||0,r:+(o.registeredbase||o.registeredBase)||0,feat:/^(1|true|yes)$/i.test(String(o.featured||""))}}
+function toList(t){t=t.trim();if(t[0]==="["||t[0]==="{"){var j=JSON.parse(t);return(Array.isArray(j)?j:j.events||[]).map(normObj)}var rows=parseCSV(t),h=rows[0].map(function(x){return x.trim().toLowerCase()});return rows.slice(1).filter(function(r){return r.length>1}).map(function(r,n){var o={};h.forEach(function(k,j){o[k]=(r[j]||"").trim()});return normObj(o,n)})}
+function useData(list,label,ok){EV=list;$("src").textContent=label;$("src").className="src"+(ok?" live":"");renderAll()}
+function loadData(){useData(LOCAL,"Local sample data",0);if(!CONFIG.DATA_URL)return;fetch(CONFIG.DATA_URL).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var L=toList(t);if(!L.length)throw 0;useData(L,"Live Google dataset",1)}).catch(function(){useData(LOCAL,"Live dataset unavailable · using local data",0)})}
+
+/* ---- sliders ---- */
+function idx(t){var c=t.children,best=0,d=1e9;for(var k=0;k<c.length;k++){var x=Math.abs(c[k].offsetLeft-t.offsetLeft-t.scrollLeft);if(x<d){d=x;best=k}}return best}
+function sync(t,dots){if(!dots)return;var k=idx(t);[].forEach.call(dots.children,function(b,j){b.setAttribute("aria-current",j===k)})}
+function slide(t,dir){t.scrollBy({left:dir*t.clientWidth*.9,behavior:RM?"auto":"smooth"})}
+function drag(t){var x0,s0,dn=false,mv=false;t.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;dn=true;mv=false;x0=e.clientX;s0=t.scrollLeft});
+window.addEventListener("pointermove",function(e){if(!dn)return;var dx=e.clientX-x0;if(Math.abs(dx)>5){mv=true;t.style.scrollSnapType="none";t.style.scrollBehavior="auto";t.scrollLeft=s0-dx}});
+window.addEventListener("pointerup",function(){if(!dn)return;dn=false;t.style.scrollSnapType="";t.style.scrollBehavior=""});
+t.addEventListener("click",function(e){if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)}
+
+/* ---- render ---- */
+function renderHero(){
+var L=EV.filter(function(e){return e.feat});if(!L.length)L=EV.slice(0,3);
+$("hero").innerHTML=L.map(function(e,k){var reg=has(S.registered,e.id);return '<article class="feat">'+art(e,"feat-art")+'<div class="feat-body"><span class="badge">'+(k?"Spotlight":"Featured event")+'</span><h2>'+e.title+'</h2><dl class="meta"><dt>Date</dt><dd>'+dlabel(e.off)+'</dd><dt>Time</dt><dd>'+e.time+'</dd><dt>Venue</dt><dd>'+e.venue+'</dd><dt>Club</dt><dd>'+e.club+'</dd><dt>Registered</dt><dd>'+rCount(e)+' students</dd></dl><div><button class="btn'+(reg?' done':'')+'" data-open="'+e.id+'">'+(reg?'Registered':'View &amp; register')+'</button></div></div></article>'}).join("");
+$("dots").innerHTML=L.map(function(_,k){return '<button data-dot="'+k+'" aria-label="Go to slide '+(k+1)+'"></button>'}).join("");
+sync($("hero"),$("dots"));
+}
+function renderTabs(){$("tabs").innerHTML=CATS.map(function(c){return '<button class="tab" aria-pressed="'+(c===cat)+'" data-cat="'+c+'">'+c+'</button>'}).join("")}
+function list(){
+var q=$("q").value.trim().toLowerCase(),t=$("type").value,w=$("when").value;
+return EV.filter(function(e){
+if(e.off<0)return false;
+if(cat!=="All"&&e.cat!==cat)return false;
+if(t&&e.type!==t)return false;
+if(w==="today"&&e.off!==0)return false;
+if(w==="week"&&e.off>6)return false;
+if(q&&(e.title+" "+e.club+" "+e.venue+" "+e.cat+" "+e.type).toLowerCase().indexOf(q)<0)return false;
+return true})}
+function renderGrid(){
+var L=list(),g=$("grid");g.className="grid"+(view==="sl"?" sl":"");$("gnav").hidden=view!=="sl";$("vt").textContent=view==="sl"?"Grid view":"Slider view";
+$("count").textContent=L.length?L.length+(L.length===1?" event":" events"):"";
+if(!L.length){g.innerHTML='<div class="empty"><h4>No events found</h4><p>Nothing matches your search yet. Try a different word, or clear the filters to see everything.</p><button class="btn" id="clear">Clear filters</button></div>';return}
+g.innerHTML=L.map(function(e){
+var st=has(S.registered,e.id)?'<span class="st">Registered</span>':has(S.interested,e.id)?'<span class="st">Interested</span>':'<span>'+iCount(e)+' interested</span>';
+return '<button class="card" data-open="'+e.id+'">'+art(e,"art")+'<div class="cb"><span class="club">'+e.club+'</span><h4>'+e.title+'</h4><span class="dt">'+dlabel(e.off)+', '+e.time.split(" – ")[0]+'</span><span class="vn">'+e.venue+'</span><div class="foot"><span class="pill">'+e.cat+' · '+e.type+'</span>'+st+'</div></div></button>'}).join("");
+}
+function renderAll(){renderHero();renderGrid()}
+
+/* ---- overlays ---- */
+function showOv(id){var o=$(id);if(!document.querySelector(".ov.open"))lastFocus=document.activeElement;o.classList.add("open");document.body.style.overflow="hidden";var b=o.querySelector(".x");if(b)b.focus()}
+function hideOv(id){$(id).classList.remove("open");if(!document.querySelector(".ov.open")){document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2800)}
+function formHtml(){var d=["CS","Design","Mechanical","Electronics","Civil","Other"].map(function(x){return '<option>'+x+'</option>'}).join(""),y=["1st year","2nd year","3rd year","4th year"].map(function(x){return '<option>'+x+'</option>'}).join("");
+return '<form id="rf" class="afrm" novalidate><label for="fName">Full name</label><input id="fName" autocomplete="name"><label for="fEmail">College email</label><input id="fEmail" type="email" autocomplete="email"><label for="fRoll">Roll number / student ID</label><input id="fRoll"><div class="two"><div><label for="fDept">Department</label><select id="fDept">'+d+'</select></div><div><label for="fYear">Year</label><select id="fYear">'+y+'</select></div></div><label for="fNote">Notes or team name (optional)</label><input id="fNote"><p class="aerr" id="fErr" role="alert"></p><div id="dup"></div><button class="btn" type="submit">Confirm registration</button></form>'}
+function openM(id,form){
+var e=evOf(id);if(!e)return;
+var intr=has(S.interested,id),reg=has(S.registered,id);
+var h='<button class="x" aria-label="Close">×</button>'+art(e,"art")+'<div class="mb"><div class="club">'+e.club+' · '+e.cat+' · '+e.type+'</div><h2 id="mTitle">'+e.title+'</h2><dl class="meta"><dt>Date</dt><dd>'+dlabel(e.off)+'</dd><dt>Time</dt><dd>'+e.time+'</dd><dt>Venue</dt><dd>'+e.venue+'</dd></dl><p>'+e.desc+'</p><div class="nums">'+iCount(e)+' interested · '+rCount(e)+' registered</div>';
+if(reg)h+='<div class="ok">You’re registered for '+e.title+'. See you at '+e.venue+' on '+dlabel(e.off)+'!</div>';
+h+='<div class="acts"><button class="btn ghost'+(intr?' on':'')+'" id="bi" aria-pressed="'+intr+'">'+(intr?'Interested ✓':'Interested')+'</button><button class="btn'+(reg?' done':'')+'" id="br">'+(reg?'Cancel registration':form?'Hide form':'Register')+'</button></div>';
+if(form&&!reg)h+=formHtml();
+$("modal").innerHTML=h+'</div>';$("modal").dataset.id=id;
+showOv("ov");if(form&&!reg)$("fName").focus();
+}
+function addReg(rec,e){
+DB.add(rec).then(function(r){REG.push(r);if(!has(S.registered,e.id))S.registered.push(e.id);S.mine[e.id]=r.id;save();toast("You’re registered for "+e.title+"!");renderAll();openM(e.id)}).catch(function(){var er=$("fErr");if(er)er.textContent="Couldn’t save your registration. Please try again."})}
+function cancelReg(rid,eid){
+return DB.remove(rid).then(function(){REG=REG.filter(function(x){return x.id!=rid});if(S.mine[eid]==rid||!S.mine[eid]){S.registered=S.registered.filter(function(x){return x!==eid});delete S.mine[eid]}save();toast("Registration cancelled.");renderAll();if($("dov").classList.contains("open"))renderDB();if($("ov").classList.contains("open")&&$("modal").dataset.id==eid)openM(eid)}).catch(function(){toast("Couldn’t cancel that registration. Try again.")})}
+
+/* ---- database viewer ---- */
+function openDB(){DB.list().then(function(r){REG=r||[]}).catch(function(){}).then(function(){$("dmode").textContent="Storage: "+DB.mode;$("dev").innerHTML='<option value="">All events</option>'+EV.map(function(e){return '<option value="'+e.id+'">'+e.title+'</option>'}).join("");renderDB();showOv("dov");renderAll()})}
+function renderDB(){
+var q=$("dq").value.trim().toLowerCase(),f=$("dev").value;
+var L=REG.filter(function(x){return(!f||x.event_id==f)&&(!q||(x.name+" "+x.email+" "+x.roll+" "+x.event_title).toLowerCase().indexOf(q)>-1)});
+if(!L.length){$("dt").innerHTML='<p>No registrations to show yet.</p>';return}
+$("dt").innerHTML='<table><thead><tr><th>Event</th><th>Student</th><th>Email</th><th>Dept / year</th><th>Registered</th><th></th></tr></thead><tbody>'+L.map(function(x){return '<tr><td>'+esc(x.event_title)+'</td><td>'+esc(x.name)+'<br><small>'+esc(x.roll)+'</small></td><td>'+esc(x.email)+'</td><td>'+esc(x.dept)+' · '+esc(x.yr)+'</td><td>'+new Date(x.created_at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+'</td><td><button class="btn ghost sm" data-act="canc" data-rid="'+x.id+'" data-eid="'+x.event_id+'">Cancel</button></td></tr>'}).join("")+'</tbody></table>'}
+function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function csv(){
+var rows=[["Event","Student","Email","Roll","Department","Year","Notes","Registered at"]].concat(REG.map(function(x){return[x.event_title,x.name,x.email,x.roll,x.dept,x.yr,x.notes,x.created_at]}));
+var t=rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="nakshatra-registrations.csv";document.body.appendChild(a);a.click();a.remove();toast("CSV export started.")}
+
+/* ---- events ---- */
+document.addEventListener("click",function(ev){
+var el=ev.target,o=el.closest("[data-open]"),c=el.closest("[data-cat]"),d=el.closest("[data-dot]"),a=el.closest("[data-act]"),r=el.closest("[data-role]");
+if(o){openM(+o.dataset.open);return}
+if(c){cat=c.dataset.cat;renderTabs();renderGrid();return}
+if(d){var t=$("hero"),ch=t.children[+d.dataset.dot];if(ch)t.scrollTo({left:ch.offsetLeft-t.offsetLeft,behavior:RM?"auto":"smooth"});return}
+if(el.classList.contains("ov")){hideOv(el.id);return}
+if(el.closest(".x")){hideOv(el.closest(".ov").id);return}
+if(el.id==="clear"){$("q").value="";$("type").value="";$("when").value="";cat="All";renderTabs();renderGrid();return}
+if(el.id==="hp"){slide($("hero"),-1);return}if(el.id==="hn"){slide($("hero"),1);return}
+if(el.id==="gp"){slide($("grid"),-1);return}if(el.id==="gn"){slide($("grid"),1);return}
+if(el.id==="vt"){view=view==="sl"?"grid":"sl";renderGrid();return}
+if(el.id==="dbBtn"){openDB();return}
+if(el.id==="loginBtn"){showOv("rov");return}
+if(r){role=r.dataset.role;$("loginBtn").textContent=role;hideOv("rov");if(role==="organizer")openDB();else toast("Student view. Browse and register freely.");return}
+if(el.id==="dcsv"){csv();return}
+if(el.id==="dclr"){if(el.dataset.ask){clearTimeout(+el.dataset.ask);delete el.dataset.ask;el.textContent="Clear local DB";DB.clear().then(function(){REG=[];S.registered=[];S.mine={};save();renderDB();renderAll();toast("Local database cleared.")})}else{el.textContent="Tap again to confirm";el.dataset.ask=setTimeout(function(){delete el.dataset.ask;el.textContent="Clear local DB"},4000)}return}
+if(a){var rid=+a.dataset.rid;
+if(a.dataset.act==="canc"){cancelReg(rid,+(a.dataset.eid||$("modal").dataset.id));return}
+if(a.dataset.act==="upd"&&PEND){var e0=evOf(PEND.event_id);DB.remove(rid).then(function(){REG=REG.filter(function(x){return x.id!=rid});addReg(PEND,e0)});return}}
+if(el.id==="bi"||el.id==="br"){
+var id=+$("modal").dataset.id,e=evOf(id);
+if(el.id==="bi"){toggle(S.interested,id);toast(has(S.interested,id)?"Saved to your interested list.":"Removed from your interested list.");renderAll();openM(id,!!$("rf"));$("bi").focus();return}
+if(has(S.registered,id)){cancelReg(S.mine[id],id);return}
+openM(id,!$("rf"));return}
+});
+function toggle(a,id){var i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);save()}
+document.addEventListener("submit",function(ev){
+if(ev.target.id!=="rf")return;ev.preventDefault();
+var id=+$("modal").dataset.id,e=evOf(id),er=$("fErr");
+var rec={event_id:id,event_title:e.title,name:$("fName").value.trim(),email:$("fEmail").value.trim().toLowerCase(),roll:$("fRoll").value.trim(),dept:$("fDept").value,yr:$("fYear").value,notes:$("fNote").value.trim(),created_at:new Date().toISOString()};
+if(!rec.name||!rec.roll){er.textContent="Enter your full name and roll number.";return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.email)){er.textContent="Enter a valid college email, like name@college.edu.";return}
+var d=REG.filter(function(x){return x.event_id==id&&x.email===rec.email})[0];
+if(d){er.textContent="";PEND=rec;$("dup").innerHTML='<div class="ok">This email is already registered for this event.</div><div class="acts" style="margin:8px 0"><button type="button" class="btn ghost sm" data-act="upd" data-rid="'+d.id+'">Update my details</button><button type="button" class="btn ghost sm" data-act="canc" data-rid="'+d.id+'" data-eid="'+id+'">Cancel that registration</button></div>';return}
+er.textContent="Saving…";addReg(rec,e)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelectorAll(".ov.open");if(o.length)hideOv(o[o.length-1].id)}});
+["hero","grid"].forEach(function(id){var t=$(id);t.addEventListener("keydown",function(e){if(id==="grid"&&view!=="sl")return;if(e.key==="ArrowRight"){slide(t,1);e.preventDefault()}else if(e.key==="ArrowLeft"){slide(t,-1);e.preventDefault()}});drag(t)});
+$("hero").addEventListener("scroll",function(){sync($("hero"),$("dots"))});
+$("q").addEventListener("input",renderGrid);$("type").addEventListener("change",renderGrid);$("when").addEventListener("change",renderGrid);
+$("dq").addEventListener("input",renderDB);$("dev").addEventListener("change",renderDB);
+$("homeBtn").addEventListener("click",function(){window.scrollTo({top:0,behavior:RM?"auto":"smooth"})});
+renderTabs();loadData();
+DB.list().then(function(r){REG=r||[];renderAll()}).catch(function(){});
+</script>
+</body>
+</html>
